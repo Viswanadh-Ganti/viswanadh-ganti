@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
 
@@ -44,7 +45,7 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
             >
-              🔗 LinkedIn
+              LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
             </a>
             <a
               className="contact-link-btn"
@@ -52,7 +53,7 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
             >
-              🐙 GitHub
+              GitHub <ArrowUpRight size={14} aria-hidden="true" />
             </a>
           </div>
         </div>

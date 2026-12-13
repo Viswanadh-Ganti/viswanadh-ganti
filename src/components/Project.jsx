@@ -1,23 +1,24 @@
+import { Building2, ShieldCheck, Truck } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
 
 const projects = [
   {
-    icon: '🏢',
+    Icon: Building2,
     title: 'IBM MREF / TRIRIGA',
     description:
       'Enterprise backend services for a large facilities and real-estate platform, covering feature development, security hardening, defect remediation, and deployment support in OpenShift and AWS environments. 340+ commits, 50+ work items.',
     tech: ['Java', 'Spring Boot', 'Hibernate', 'OpenShift', 'AWS'],
   },
   {
-    icon: '🛡️',
+    Icon: ShieldCheck,
     title: 'Security & Platform Hardening',
     description:
       'Remediated reflected XSS issues across high-traffic UI surfaces, upgraded vulnerable dependencies, improved static-analysis pipeline quality, and strengthened email and versioning behavior across customer-critical workflows.',
     tech: ['OWASP', 'XSS', 'CI/CD', 'Git', 'Jenkins'],
   },
   {
-    icon: '📦',
+    Icon: Truck,
     title: 'FedEx Integrated Sortation System',
     description:
       'High-throughput package-sorting platform modules using multithreading, JDBC, and SQL optimization for production-critical code-upgrade patches and reliability fixes across distributed logistics infrastructure.',
@@ -50,7 +51,13 @@ export default function Projects() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: .5, delay: idx * .12 }}
           >
-            <div className="project-icon">{project.icon}</div>
+            <div className="project-art" aria-hidden="true">
+              <div className="project-emblem">
+                <span className="project-emblem-layer" />
+                <span className="project-emblem-layer" />
+                <span className="project-icon"><project.Icon /></span>
+              </div>
+            </div>
             <h3>
               {project.url
                 ? <a href={project.url} target="_blank" rel="noreferrer">{project.title}</a>
