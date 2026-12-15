@@ -1,7 +1,8 @@
 import './App.css'
 import './Portfolio.css'
+import { useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
-import { MotionConfig } from 'framer-motion'
+import { MotionConfig, useReducedMotion } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -14,16 +15,19 @@ import Contact from './components/Contact'
 import Resume from './components/Resume'
 
 function App() {
+  const [motionPaused, setMotionPaused] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
+
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="app-shell">
+    <MotionConfig reducedMotion={motionPaused ? 'always' : 'user'}>
+      <div className="app-shell" data-motion={motionPaused ? 'paused' : 'playing'}>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar />
         <main className="page-content" id="main-content" tabIndex={-1}>
-          <Hero />
+          <Hero motionPaused={motionPaused} onToggleMotion={() => setMotionPaused((paused) => !paused)} />
           <About />
           <Skills />
-          <CICDPipeline />
+          <CICDPipeline motionPaused={motionPaused || prefersReducedMotion} />
           <Experience />
           <Recognition />
           <Projects />

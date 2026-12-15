@@ -90,7 +90,7 @@ function StageCard({ stage, status, isLaunching, isLive }) {
 }
 
 /* ─── Main component ─────────────────────────────────────────────────── */
-export default function CICDPipeline() {
+export default function CICDPipeline({ motionPaused }) {
   const [sectionRef, inView] = useInView({ threshold: 0.1, once: false })
   const [statuses,   setStatuses]  = useState(() => STAGES.map(() => 'pending'))
   const [logs,       setLogs]      = useState([])
@@ -106,7 +106,7 @@ export default function CICDPipeline() {
 
   /* ─── One continuous sweep: progress drives fill, stages and logs ──── */
   useEffect(() => {
-    if (!inView) return undefined
+    if (!inView || motionPaused) return undefined
 
     const N = STAGES.length
     const fillEl = fillRef.current
@@ -169,7 +169,7 @@ export default function CICDPipeline() {
       setDeployed(false)
       setLaunching(false)
     }
-  }, [inView])
+  }, [inView, motionPaused])
 
   const allDone = statuses.every(s => s === 'done')
 

@@ -1,4 +1,5 @@
-import { ArrowDownRight, ArrowUpRight, Asterisk } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Asterisk, Pause, Play } from 'lucide-react'
+import { useInView } from '../hooks/useInView'
 
 const technologies = ['Java', 'Spring Boot', 'OpenShift', 'AWS', 'CI/CD']
 const cubeFaces = [
@@ -27,7 +28,9 @@ function resetArtwork(event) {
   event.currentTarget.style.removeProperty('--tilt-y')
 }
 
-export default function Hero() {
+export default function Hero({ motionPaused, onToggleMotion }) {
+  const [artRef, artInView] = useInView({ threshold: 0, once: false })
+
   return (
     <section className="hero-section hero-poster" id="home">
       <div className="hero-copy">
@@ -39,21 +42,38 @@ export default function Hero() {
           production support, and customer success in facilities management and logistics.
         </p>
         <div className="button-row">
-          <a href="#experience" className="primary-btn">View experience <ArrowDownRight size={19} aria-hidden="true" /></a>
-          <a href="#contact" className="secondary-btn">Get in touch <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a href="#projects" className="primary-btn">Explore my work <ArrowDownRight size={19} aria-hidden="true" /></a>
+          <a href="https://github.com/Viswanadh-Ganti" className="secondary-btn" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
       </div>
 
-      <div className="hero-art" onPointerMove={tiltArtwork} onPointerLeave={resetArtwork} onPointerCancel={resetArtwork}>
+      <div
+        className="hero-art"
+        ref={artRef}
+        data-in-view={artInView}
+        onPointerMove={motionPaused ? undefined : tiltArtwork}
+        onPointerLeave={resetArtwork}
+        onPointerCancel={resetArtwork}
+      >
         <div className="hero-artwork">
           <div className="poster-orbits" aria-hidden="true" />
+          <div className="portrait-frame">
+            <figure className="hero-portrait">
+              <picture>
+                <source srcSet="/vswanadh.webp" type="image/webp" />
+                <img src="/vswanadh.jpeg" alt="Viswanadh Ganti" fetchPriority="high" />
+              </picture>
+            </figure>
+          </div>
+          <div className="orbital-system" aria-hidden="true">
+            <div className="orbit-plane">
+              <span className="orbit-track" />
+              <span className="orbit-track orbit-track-inner" />
+              <span className="orbit-satellite" />
+              <span className="orbit-satellite orbit-satellite-small" />
+            </div>
+          </div>
           <Asterisk className="poster-star" aria-hidden="true" strokeWidth={1.25} />
-          <figure className="hero-portrait">
-            <picture>
-              <source srcSet="/vswanadh.webp" type="image/webp" />
-              <img src="/vswanadh.jpeg" alt="Viswanadh Ganti" fetchPriority="high" />
-            </picture>
-          </figure>
           <dl className="hero-credential">
             <dt>7+</dt>
             <dd>years in enterprise<br />engineering</dd>
@@ -68,11 +88,17 @@ export default function Hero() {
         </div>
       </div>
 
-      <ul className="hero-stack" aria-label="Core technologies">
-        {technologies.map((technology) => (
-          <li key={technology}><Asterisk size={17} aria-hidden="true" />{technology}</li>
-        ))}
-      </ul>
+      <div className="hero-rail">
+        <ul className="hero-stack" aria-label="Core technologies">
+          {technologies.map((technology) => (
+            <li key={technology}><Asterisk size={17} aria-hidden="true" />{technology}</li>
+          ))}
+        </ul>
+        <button className="motion-toggle" type="button" onClick={onToggleMotion}>
+          {motionPaused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
+          {motionPaused ? 'Resume motion' : 'Pause motion'}
+        </button>
+      </div>
     </section>
   )
 }
