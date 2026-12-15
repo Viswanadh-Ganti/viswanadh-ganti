@@ -52,9 +52,9 @@ export default function Navbar() {
           <a href="https://www.linkedin.com/in/viswanadh-ganti/" target="_blank" rel="noreferrer" onClick={() => setIsOpen(false)}>
             LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
           </a>
-          <button type="button" className="nav-resume-btn" onClick={() => { setIsOpen(false); window.print() }}>
+          <a href={`${import.meta.env.BASE_URL}Viswanadh-Ganti-Resume.pdf`} className="nav-resume-btn" download aria-label="Download résumé PDF" onClick={() => setIsOpen(false)}>
             Resume <ArrowDownToLine size={14} aria-hidden="true" />
-          </button>
+          </a>
         </div>
       </nav>
     </header>

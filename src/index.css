@@ -113,30 +113,6 @@ h1, h2, h3, p { margin-top: 0; }
   100% { width: 100%; }
 }
 
-/* ─── Print ───────────────────────────────────────────────────────────────── */
-@media print {
-  @page { size: A4; margin: 14mm; }
-  :root, body { color: #172033; background: #fff; }
-  .app-shell { width: auto; margin: 0; padding: 0; }
-  .site-header, .page-content > section:not(.resume-section) { display: none; }
-  .page-content { display: block; }
-  .resume-section { display: block; color: #172033; font: 10.2pt/1.4 Arial, sans-serif; }
-  .resume-header { border-bottom: 2px solid #172033; margin-bottom: 14px; padding-bottom: 10px; text-align: center; }
-  .resume-header h1 { margin: 0; font: 700 24pt Arial, sans-serif; }
-  .resume-header p { margin: 3px 0 0; }
-  .resume-header a { color: inherit; text-decoration: none; }
-  .resume-title { font-size: 11pt; font-weight: 700; }
-  .resume-block { margin-bottom: 13px; }
-  .resume-block h2 { border-bottom: 1px solid #7c8798; font-size: 11pt; margin: 0 0 6px; padding-bottom: 2px; text-transform: uppercase; }
-  .resume-block p { margin: 0 0 5px; }
-  .resume-job { break-inside: avoid; margin-bottom: 10px; }
-  .resume-job-heading { display: flex; justify-content: space-between; gap: 10px; }
-  .resume-job h3 { font-size: 10pt; margin: 0; }
-  .resume-job-heading span { flex-shrink: 0; font-size: 9pt; }
-  .resume-job ul { margin: 3px 0 0; padding-left: 17px; }
-  .resume-job li { margin-bottom: 2px; }
-}
-
 /* ─── Reduced motion ──────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

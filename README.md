@@ -49,6 +49,10 @@ Open the local URL shown by Vite in your browser.
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint |
 
+## Update the résumé download
+
+Edit `scripts/generate_resume.py` and run `python scripts/generate_resume.py` with ReportLab installed. Commit the script and the rebuilt `public/Viswanadh-Ganti-Resume.pdf` together. Vite serves the PDF directly.
+
 ## Project Structure
 
 ```text
