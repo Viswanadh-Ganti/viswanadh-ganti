@@ -12,7 +12,6 @@ import Experience from './components/Experience'
 import Recognition from './components/Recognition'
 import Projects from './components/Project'
 import Contact from './components/Contact'
-import Resume from './components/Resume'
 
 function App() {
   const [motionPaused, setMotionPaused] = useState(false)
@@ -32,7 +31,6 @@ function App() {
           <Recognition />
           <Projects />
           <Contact />
-          <Resume />
         </main>
         <footer className="site-footer">
           <span className="footer-brand">Viswanadh Ganti</span>

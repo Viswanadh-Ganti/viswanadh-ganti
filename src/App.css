@@ -1135,6 +1135,3 @@
   .contact-grid { grid-template-columns: 1fr; }
   .dev-badge { display: none; }
 }
-
-/* resume section (print only) */
-.resume-section { display: none; }
