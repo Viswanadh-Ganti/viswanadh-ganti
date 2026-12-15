@@ -1,5 +1,8 @@
 import './App.css'
+import './Portfolio.css'
+import { useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
+import { MotionConfig, useReducedMotion } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -12,42 +15,32 @@ import Contact from './components/Contact'
 import Resume from './components/Resume'
 
 function App() {
+  const [motionPaused, setMotionPaused] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
+
   return (
-    <>
-      <div className="app-shell">
+    <MotionConfig reducedMotion={motionPaused ? 'always' : 'user'}>
+      <div className="app-shell" data-motion={motionPaused ? 'paused' : 'playing'}>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar />
-        <main className="page-content">
-          <Hero />
+        <main className="page-content" id="main-content" tabIndex={-1}>
+          <Hero motionPaused={motionPaused} onToggleMotion={() => setMotionPaused((paused) => !paused)} />
           <About />
           <Skills />
-          <CICDPipeline />
+          <CICDPipeline motionPaused={motionPaused || prefersReducedMotion} />
           <Experience />
           <Recognition />
           <Projects />
           <Contact />
           <Resume />
         </main>
-
-        {/* Footer */}
         <footer className="site-footer">
-          <span>
-            <span className="footer-brand">~/viswanadh-ganti</span>
-            &nbsp;— built with React + Vite
-          </span>
-          <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', fontSize: '.7rem' }}>
-            © 2024 · All systems operational
-          </span>
+          <span className="footer-brand">Viswanadh Ganti</span>
+          <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
         </footer>
       </div>
-
-      {/* Floating status badge */}
-      <div className="dev-badge" aria-hidden="true">
-        <span className="dev-badge-dot" />
-        All systems operational
-      </div>
-
       <Analytics />
-    </>
+    </MotionConfig>
   )
 }
 

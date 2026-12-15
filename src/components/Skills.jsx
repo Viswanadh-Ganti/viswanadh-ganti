@@ -1,34 +1,35 @@
+import { CodeXml, Database, Cloud, Users, Sparkles } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
 
 const skillGroups = [
   {
     title: 'Backend Engineering',
-    icon: '⚙️',
+    Icon: CodeXml,
     accent: 'var(--accent)',
     items: ['Java', 'Spring', 'Spring Boot', 'Hibernate', 'REST APIs', 'Security remediation', 'Multithreading'],
   },
   {
     title: 'Data & Integration',
-    icon: '🗄️',
+    Icon: Database,
     accent: 'var(--accent-teal)',
     items: ['SQL', 'Oracle Database', 'JDBC', 'Relational modeling', 'Query optimization', 'Data localization'],
   },
   {
     title: 'Cloud & Delivery',
-    icon: '☁️',
+    Icon: Cloud,
     accent: 'var(--accent-orange)',
     items: ['OpenShift', 'AWS', 'Docker', 'Podman', 'Jenkins', 'Git', 'Maven/Gradle', 'CI/CD'],
   },
   {
     title: 'Practices & Leadership',
-    icon: '🧭',
+    Icon: Users,
     accent: 'var(--accent-green)',
     items: ['Agile/Scrum', 'JIRA', 'Sprint planning', 'Code review standards', 'Mentoring', 'Unit testing', 'TDD'],
   },
   {
     title: 'Currently Exploring',
-    icon: '🤖',
+    Icon: Sparkles,
     accent: 'var(--accent-purple)',
     items: ['Generative AI', 'Agentic AI', 'watsonx', 'LLM-assisted workflows', 'AI in enterprise systems'],
   },
@@ -61,7 +62,7 @@ export default function Skills() {
             transition={{ duration: .5, delay: idx * .09 }}
           >
             <h3>
-              <span className="skill-card-icon">{group.icon}</span>
+              <span className="skill-card-icon"><group.Icon size={21} aria-hidden="true" /></span>
               {group.title}
             </h3>
             <ul className="skill-list">

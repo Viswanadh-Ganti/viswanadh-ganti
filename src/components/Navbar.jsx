@@ -1,77 +1,62 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { ArrowDownToLine, ArrowUpRight, Menu, X } from 'lucide-react'
 
 const navItems = [
-  { label: 'Home',        href: '#home' },
-  { label: 'About',       href: '#about' },
-  { label: 'Skills',      href: '#skills' },
-  { label: 'Experience',  href: '#experience' },
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Recognition', href: '#recognition' },
-  { label: 'Projects',    href: '#projects' },
-  { label: 'Contact',     href: '#contact' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('#home')
+  const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.find((entry) => entry.isIntersecting)
+      if (visible) setActive('#' + visible.target.id)
+    }, { rootMargin: '-25% 0px -65% 0px' })
 
-  // Intersection observer to highlight active section
-  useEffect(() => {
-    const sections = navItems.map(n => document.querySelector(n.href)).filter(Boolean)
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter(e => e.isIntersecting)
-        if (visible.length) setActive('#' + visible[0].target.id)
-      },
-      { rootMargin: '-40% 0px -55% 0px' }
-    )
-    sections.forEach(s => obs.observe(s))
-    return () => obs.disconnect()
+    navItems.forEach(({ href }) => {
+      const section = document.querySelector(href)
+      if (section) observer.observe(section)
+    })
+    return () => observer.disconnect()
   }, [])
 
   return (
-    <motion.header
-      className="site-header"
-      initial={{ y: -60, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: .5, ease: 'easeOut' }}
-      style={{ boxShadow: scrolled ? '0 4px 24px rgba(0,0,0,.4)' : 'none' }}
-    >
-      <nav className="navbar" aria-label="Main navigation">
-        <div className="brand">
-          <span className="brand-prompt">~/</span>
-          <span>vg</span>
-          <span className="brand-caret" aria-hidden="true" />
-        </div>
-
-        <div className="nav-links">
-          {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              style={active === item.href ? { color: 'var(--accent)', background: 'rgba(88,166,255,.08)' } : {}}
-            >
-              {item.label}
+    <header className="site-header">
+      <nav className="navbar" aria-label="Main navigation" onKeyDown={(event) => {
+        if (event.key === 'Escape' && isOpen) {
+          setIsOpen(false)
+          event.currentTarget.querySelector('.nav-toggle')?.focus()
+        }
+      }}>
+        <a href="#home" className="brand" aria-label="Viswanadh Ganti home" onClick={() => setIsOpen(false)}>
+          <span className="brand-monogram" aria-hidden="true">VG</span>
+          <span>Viswanadh Ganti</span>
+        </a>
+        <button className="nav-toggle" type="button" aria-expanded={isOpen} aria-controls="portfolio-navigation" onClick={() => setIsOpen(!isOpen)}>
+          {isOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />} Menu
+        </button>
+        <div className={`nav-links${isOpen ? ' is-open' : ''}`} id="portfolio-navigation">
+          {navItems.map(({ label, href }) => (
+            <a key={href} href={href} aria-current={active === href ? 'location' : undefined} onClick={() => setIsOpen(false)}>
+              {label}
             </a>
           ))}
-          <a href="https://www.linkedin.com/in/viswanadh-ganti/" target="_blank" rel="noreferrer">
-            LinkedIn
+          <a href="https://www.linkedin.com/in/viswanadh-ganti/" target="_blank" rel="noreferrer" onClick={() => setIsOpen(false)}>
+            LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
           </a>
-          <button
-            type="button"
-            className="nav-resume-btn"
-            onClick={() => window.print()}
-          >
-            ⬇ Resume
+          <button type="button" className="nav-resume-btn" onClick={() => { setIsOpen(false); window.print() }}>
+            Resume <ArrowDownToLine size={14} aria-hidden="true" />
           </button>
         </div>
       </nav>
-    </motion.header>
+    </header>
   )
 }

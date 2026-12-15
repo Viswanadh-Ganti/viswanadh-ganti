@@ -1,16 +1,8 @@
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i = 0) => ({
-    opacity: 1, y: 0,
-    transition: { duration: .55, delay: i * .1, ease: [.25,.1,.25,1] }
-  })
-}
-
 const codeLines = [
-  { ln: '01', tokens: [{ t: 'keyword', v: 'public class ' }, { t: 'type', v: 'ViswanadhhGanti' }, { t: 'plain', v: ' {' }] },
+  { ln: '01', tokens: [{ t: 'keyword', v: 'public class ' }, { t: 'type', v: 'ViswanadhGanti' }, { t: 'plain', v: ' {' }] },
   { ln: '02', tokens: [] },
   { ln: '03', tokens: [{ t: 'comment', v: '  // 7 years · enterprise engineering' }] },
   { ln: '04', tokens: [{ t: 'keyword', v: '  @Focus' }, { t: 'plain', v: '(CustomerSuccess.' }, { t: 'lit', v: 'PRODUCTION_DEFECTS' }, { t: 'plain', v: ')' }] },
@@ -88,7 +80,7 @@ export default function About() {
             <span style={{color:'var(--accent-red)'}}>●</span>
             <span style={{color:'var(--accent-yellow)'}}>●</span>
             <span style={{color:'var(--accent-green)'}}>●</span>
-            <span style={{marginLeft:8}}>ViswanadhhGanti.java</span>
+            <span style={{marginLeft:8}}>ViswanadhGanti.java</span>
             <span className="code-block-lang">Java</span>
           </div>
           <div className="code-block-body">
