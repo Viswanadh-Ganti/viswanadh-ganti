@@ -1,0 +1,17 @@
+{
+  "name": "Viswanadh Ganti",
+  "location": "Hyderabad, Telangana, India",
+  "email": "viswanadh.ganti@gmail.com",
+  "phone": "+91 7075452889",
+  "linkedin": "https://www.linkedin.com/in/viswanadh-ganti/",
+  "github": "https://github.com/Viswanadh-Ganti",
+  "portfolio": "https://viswanadh-ganti.vercel.app/",
+  "professionalStartYear": 2018,
+  "experience": {
+    "ibm": { "role": "BackEnd Developer", "company": "IBM", "period": "Nov 2023 - Present" },
+    "wiproLead": { "role": "Technical Lead", "company": "Wipro Limited", "period": "Jul 2023 - Oct 2023" },
+    "wiproSenior": { "role": "Senior Software Engineer", "company": "Wipro Limited", "period": "Aug 2021 - Jun 2023" },
+    "wiproEngineer": { "role": "Project Engineer", "company": "Wipro Limited", "period": "Nov 2018 - Aug 2021" },
+    "intern": { "role": "Intern", "company": "Hiferk Technologies Pvt. Ltd.", "period": "Dec 2017 - Mar 2018" }
+  }
+}

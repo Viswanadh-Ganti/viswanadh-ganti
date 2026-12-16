@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "npm run check:resume",
     "build": "vite build",
+    "check:resume": "node scripts/check-resume-assets.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

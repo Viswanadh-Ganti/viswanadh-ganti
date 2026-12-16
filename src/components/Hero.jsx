@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowUpRight, Asterisk, Pause, Play } from 'lucide-react'
 import { useInView } from '../hooks/useInView'
+import profile from '../profile.json'
 
 const technologies = ['Java', 'Spring Boot', 'OpenShift', 'AWS', 'CI/CD']
 const cubeFaces = [
@@ -34,16 +35,16 @@ export default function Hero({ motionPaused, onToggleMotion }) {
   return (
     <section className="hero-section hero-poster" id="home">
       <div className="hero-copy">
-        <p className="hero-eyebrow">Software Engineer at IBM <span aria-hidden="true">/</span> Hyderabad, India</p>
+        <p className="hero-eyebrow">{profile.experience.ibm.role} at {profile.experience.ibm.company} <span aria-hidden="true">/</span> Hyderabad, India</p>
         <h1>Viswanadh <span className="accent-word">Ganti<span aria-hidden="true">.</span></span></h1>
         <p className="hero-subtitle">Enterprise software,<br /> built to hold up.</p>
         <p className="hero-description">
-          I build and support secure enterprise systems, with 7+ years across Java engineering,
+          I build and support secure enterprise systems. Since {profile.professionalStartYear}, my work has spanned Java engineering,
           production support, and customer success in facilities management and logistics.
         </p>
         <div className="button-row">
           <a href="#projects" className="primary-btn">Explore my work <ArrowDownRight size={19} aria-hidden="true" /></a>
-          <a href="https://github.com/Viswanadh-Ganti" className="secondary-btn" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a href={profile.github} className="secondary-btn" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
       </div>
 
@@ -75,8 +76,8 @@ export default function Hero({ motionPaused, onToggleMotion }) {
           </div>
           <Asterisk className="poster-star" aria-hidden="true" strokeWidth={1.25} />
           <dl className="hero-credential">
-            <dt>7+</dt>
-            <dd>years in enterprise<br />engineering</dd>
+            <dt>{profile.professionalStartYear}</dt>
+            <dd>started in enterprise<br />engineering</dd>
           </dl>
           <div className="cube-scene" aria-hidden="true">
             <div className="tech-cube">

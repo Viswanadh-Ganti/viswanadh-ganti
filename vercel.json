@@ -1,0 +1,13 @@
+{
+  "headers": [
+    {
+      "source": "/Viswanadh-Ganti-Resume.docx",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
+import profile from '../profile.json'
 
 const codeLines = [
   { ln: '01', tokens: [{ t: 'keyword', v: 'public class ' }, { t: 'type', v: 'ViswanadhGanti' }, { t: 'plain', v: ' {' }] },
   { ln: '02', tokens: [] },
-  { ln: '03', tokens: [{ t: 'comment', v: '  // 7 years · enterprise engineering' }] },
+  { ln: '03', tokens: [{ t: 'comment', v: `  // Enterprise engineering since ${profile.professionalStartYear}` }] },
   { ln: '04', tokens: [{ t: 'keyword', v: '  @Focus' }, { t: 'plain', v: '(CustomerSuccess.' }, { t: 'lit', v: 'PRODUCTION_DEFECTS' }, { t: 'plain', v: ')' }] },
   { ln: '05', tokens: [{ t: 'keyword', v: '  String ' }, { t: 'plain', v: 'company = ' }, { t: 'str', v: '"IBM"' }, { t: 'plain', v: ';' }] },
   { ln: '06', tokens: [] },
@@ -51,7 +52,7 @@ export default function About() {
           transition={{ duration: .6, delay: .1 }}
         >
           <p>
-            I am a software engineer at IBM where my primary focus is <strong style={{color:'var(--accent)'}}>customer success
+            I am a backend developer at IBM where my primary focus is <strong style={{color:'var(--accent)'}}>customer success
             engineering</strong> — handling complex customer-reported production defects, guiding teams through
             hard-to-reproduce issues, and driving resolution across a large enterprise
             facilities-management platform.

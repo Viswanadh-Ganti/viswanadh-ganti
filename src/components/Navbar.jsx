@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowDownToLine, ArrowUpRight, Menu, X } from 'lucide-react'
+import profile from '../profile.json'
 
 const navItems = [
   { label: 'Home', href: '#home' },
@@ -14,6 +15,12 @@ const navItems = [
 export default function Navbar() {
   const [active, setActive] = useState('#home')
   const [isOpen, setIsOpen] = useState(false)
+  const menuButton = useRef(null)
+
+  function closeMenu() {
+    if (isOpen) menuButton.current?.focus()
+    setIsOpen(false)
+  }
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -32,15 +39,14 @@ export default function Navbar() {
     <header className="site-header">
       <nav className="navbar" aria-label="Main navigation" onKeyDown={(event) => {
         if (event.key === 'Escape' && isOpen) {
-          setIsOpen(false)
-          event.currentTarget.querySelector('.nav-toggle')?.focus()
+          closeMenu()
         }
       }}>
         <a href="#home" className="brand" aria-label="Viswanadh Ganti home" onClick={() => setIsOpen(false)}>
           <span className="brand-monogram" aria-hidden="true">VG</span>
           <span>Viswanadh Ganti</span>
         </a>
-        <button className="nav-toggle" type="button" aria-expanded={isOpen} aria-controls="portfolio-navigation" onClick={() => setIsOpen(!isOpen)}>
+        <button ref={menuButton} className="nav-toggle" type="button" aria-expanded={isOpen} aria-controls="portfolio-navigation" onClick={() => setIsOpen(!isOpen)}>
           {isOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />} Menu
         </button>
         <div className={`nav-links${isOpen ? ' is-open' : ''}`} id="portfolio-navigation">
@@ -49,12 +55,14 @@ export default function Navbar() {
               {label}
             </a>
           ))}
-          <a href="https://www.linkedin.com/in/viswanadh-ganti/" target="_blank" rel="noreferrer" onClick={() => setIsOpen(false)}>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" onClick={() => setIsOpen(false)}>
             LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
           </a>
-          <a href={`${import.meta.env.BASE_URL}Viswanadh-Ganti-Resume.pdf`} className="nav-resume-btn" download aria-label="Download résumé PDF" onClick={() => setIsOpen(false)}>
-            Resume <ArrowDownToLine size={14} aria-hidden="true" />
-          </a>
+          {['PDF', 'DOCX'].map((format) => (
+            <a key={format} href={`${import.meta.env.BASE_URL}Viswanadh-Ganti-Resume.${format.toLowerCase()}`} className="nav-resume-btn" download aria-label={`Download résumé ${format}`} onClick={closeMenu}>
+              Résumé {format} <ArrowDownToLine size={14} aria-hidden="true" />
+            </a>
+          ))}
         </div>
       </nav>
     </header>
