@@ -7,7 +7,7 @@ const projects = [
     Icon: Building2,
     title: 'IBM MREF / TRIRIGA',
     description:
-      'Enterprise backend services for a large facilities and real-estate platform, covering feature development, security hardening, defect remediation, and deployment support in OpenShift and AWS environments. 340+ commits, 50+ work items.',
+      'Enterprise backend services for a large facilities and real-estate platform, covering feature development, security hardening, defect remediation, and deployment support in OpenShift and AWS environments.',
     tech: ['Java', 'Spring Boot', 'Hibernate', 'OpenShift', 'AWS'],
   },
   {

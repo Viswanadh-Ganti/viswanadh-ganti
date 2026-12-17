@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
+import profile from '../profile.json'
 
 export default function Contact() {
   const [ref, inView] = useInView({ threshold: 0.1 })
@@ -26,22 +27,22 @@ export default function Contact() {
       >
         <div className="contact-item">
           <label>Email</label>
-          <a href="mailto:viswanadh.ganti@gmail.com">viswanadh.ganti@gmail.com</a>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
         </div>
         <div className="contact-item">
           <label>Phone</label>
-          <a href="tel:+917075452889">+91 7075452889</a>
+          <a href={`tel:${profile.phone.replaceAll(' ', '')}`}>{profile.phone}</a>
         </div>
         <div className="contact-item">
           <label>Location</label>
-          <span>Hyderabad, Telangana, India</span>
+          <span>{profile.location}</span>
         </div>
         <div className="contact-item">
           <label>Profiles</label>
           <div className="contact-links">
             <a
               className="contact-link-btn"
-              href="https://www.linkedin.com/in/viswanadh-ganti/"
+              href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
             >
@@ -49,7 +50,7 @@ export default function Contact() {
             </a>
             <a
               className="contact-link-btn"
-              href="https://github.com/Viswanadh-Ganti"
+              href={profile.github}
               target="_blank"
               rel="noreferrer"
             >

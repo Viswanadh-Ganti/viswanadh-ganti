@@ -1,1 +1,4 @@
 *.pdf binary
+*.docx binary
+scripts/generate_resume.py text eol=lf
+src/profile.json text eol=lf

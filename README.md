@@ -51,7 +51,15 @@ Open the local URL shown by Vite in your browser.
 
 ## Update the résumé download
 
-Edit `scripts/generate_resume.py` and run `python scripts/generate_resume.py` with ReportLab installed. Commit the script and the rebuilt `public/Viswanadh-Ganti-Resume.pdf` together. Vite serves the PDF directly.
+Edit shared contact and employment details in `src/profile.json` and résumé copy in `scripts/generate_resume.py`. Regenerate the PDF, DOCX and their checksum manifest together.
+
+```bash
+python -m pip install -r scripts/resume-requirements.txt
+python scripts/generate_resume.py
+npm run check:resume
+```
+
+Vite serves both files directly. The production build checks that both downloads match the generated manifest. Include `scripts/resume-assets.json` and both files under `public/` when committing résumé updates.
 
 ## Project Structure
 
